@@ -913,7 +913,6 @@ class CornerstoneViewportService extends PubSubService implements IViewportServi
 
       let targetScalarData: Types.PixelDataTypedArray | undefined;
       let validSliceFound = false;
-      const fastSampleSize = 100;
 
       // 1. Scan through imageIds in memory starting from the current index to find a non-flat slice.
       //    scalarData already has the modality LUT (rescale slope/intercept) applied by cornerstone.
@@ -928,14 +927,13 @@ class CornerstoneViewportService extends PubSubService implements IViewportServi
           continue;
         }
 
-        const length = scalarData.length;
-        const fastStep = Math.floor(length / fastSampleSize);
+        // A slice is flat only if every pixel matches the first. Sampling at a
+        // fixed stride misses content when the stride is a multiple of the row
+        // width, which keeps every sample in one column.
         const firstPixelVal = scalarData[0];
         let isAllSameValues = true;
-
-        // Fast pre-flight check to see if the slice consists entirely of background/padding
-        for (let j = 1; j < fastSampleSize; j++) {
-          if (scalarData[j * fastStep] !== firstPixelVal) {
+        for (let j = 1; j < scalarData.length; j++) {
+          if (scalarData[j] !== firstPixelVal) {
             isAllSameValues = false;
             break;
           }
