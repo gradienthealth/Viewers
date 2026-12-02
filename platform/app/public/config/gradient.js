@@ -1162,6 +1162,24 @@ window.config = {
     },
     {
       namespace: '@ohif/extension-default.dataSourcesModule.dicomweb',
+      sourceName: 'lanner-8629-pacs-deid/v1.0',
+      configuration: {
+        friendlyName: 'Cloud Optimized wado proxy server for Lanner deidentified',
+        name: 'cod-lanner-deid',
+        qidoRoot: 'https://storage.googleapis.com/lanner-8629-pacs-deid/v1.0/dicomweb',
+        wadoRoot: 'https://storage.googleapis.com/lanner-8629-pacs-deid/v1.0/dicomweb',
+        useCod: true,
+        imageRendering: 'wadors',
+        thumbnailRendering: 'wadors',
+        enableStudyLazyLoad: true,
+        staticWado: false,
+        bulkDataURI: {
+          enabled: false,
+        },
+      },
+    },
+    {
+      namespace: '@ohif/extension-default.dataSourcesModule.dicomweb',
       sourceName: 'merlin-7335-pacs-deid/v1.0',
       configuration: {
         friendlyName: 'Cloud Optimized wado proxy server for Merlin deidentified',
