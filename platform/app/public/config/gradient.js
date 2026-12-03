@@ -28,8 +28,7 @@ window.config = {
   oidc: [
     {
       authority: 'https://accounts.google.com',
-      client_id:
-        '195181363105-h9e3uujhnd2t6c8dqrdcv01h4bn2fsva.apps.googleusercontent.com',
+      client_id: '195181363105-h9e3uujhnd2t6c8dqrdcv01h4bn2fsva.apps.googleusercontent.com',
       redirect_uri: '/callback',
       response_type: 'id_token token',
       scope: [
@@ -1432,8 +1431,7 @@ window.config = {
     },
     {
       friendlyName: 'dicom json',
-      namespace:
-        '@gradienthealth/ohif-gradienthealth-extension.dataSourcesModule.bq',
+      namespace: '@gradienthealth/ohif-gradienthealth-extension.dataSourcesModule.bq',
       sourceName: 'bq',
       configuration: {
         name: 'json',
