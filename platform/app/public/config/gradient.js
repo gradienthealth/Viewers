@@ -28,8 +28,7 @@ window.config = {
   oidc: [
     {
       authority: 'https://accounts.google.com',
-      client_id:
-        '195181363105-h9e3uujhnd2t6c8dqrdcv01h4bn2fsva.apps.googleusercontent.com',
+      client_id: '195181363105-h9e3uujhnd2t6c8dqrdcv01h4bn2fsva.apps.googleusercontent.com',
       redirect_uri: '/callback',
       response_type: 'id_token token',
       scope: [
@@ -1162,6 +1161,24 @@ window.config = {
     },
     {
       namespace: '@ohif/extension-default.dataSourcesModule.dicomweb',
+      sourceName: 'lanner-8629-pacs-deid/v1.0',
+      configuration: {
+        friendlyName: 'Cloud Optimized wado proxy server for Lanner deidentified',
+        name: 'cod-lanner-deid',
+        qidoRoot: 'https://storage.googleapis.com/lanner-8629-pacs-deid/v1.0/dicomweb',
+        wadoRoot: 'https://storage.googleapis.com/lanner-8629-pacs-deid/v1.0/dicomweb',
+        useCod: true,
+        imageRendering: 'wadors',
+        thumbnailRendering: 'wadors',
+        enableStudyLazyLoad: true,
+        staticWado: false,
+        bulkDataURI: {
+          enabled: false,
+        },
+      },
+    },
+    {
+      namespace: '@ohif/extension-default.dataSourcesModule.dicomweb',
       sourceName: 'merlin-7335-pacs-deid/v1.0',
       configuration: {
         friendlyName: 'Cloud Optimized wado proxy server for Merlin deidentified',
@@ -1414,8 +1431,7 @@ window.config = {
     },
     {
       friendlyName: 'dicom json',
-      namespace:
-        '@gradienthealth/ohif-gradienthealth-extension.dataSourcesModule.bq',
+      namespace: '@gradienthealth/ohif-gradienthealth-extension.dataSourcesModule.bq',
       sourceName: 'bq',
       configuration: {
         name: 'json',
