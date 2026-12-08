@@ -989,6 +989,9 @@ class CornerstoneViewportService extends PubSubService implements IViewportServi
         )
       );
       // The stack or its window may have changed while the slices loaded.
+      // Compare the image ID array by identity: setStack stores the array it
+      // is given, so a new array means the stack was set again, which resets
+      // the VOI even when the IDs are the same.
       const currentVoiRange = viewport.getProperties()?.voiRange;
       if (
         viewport.getImageIds() !== imageIds ||
