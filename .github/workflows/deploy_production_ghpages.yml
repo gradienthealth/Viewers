@@ -21,21 +21,9 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Checkout cornerstone3D
-        uses: actions/checkout@v3
-        with:
-          repository: gradienthealth/cornerstone3D-beta
-          ref: production
-          path: ./cornerstone3D
-
-      - name: Build cornerstone3D
-        run: |
-          cd ./cornerstone3D
-          yarn install
-          yarn build:all
-
       # Built from source because no one at Gradient can publish the npm
-      # package any more; Viewers links this build in place of the npm copy.
+      # package any more; cornerstone3D and Viewers both link this build in
+      # place of the npm copy.
       - name: Checkout cod-dicomweb-server
         uses: actions/checkout@v3
         with:
@@ -49,6 +37,20 @@ jobs:
           yarn install --frozen-lockfile
           yarn build
           yarn link
+
+      - name: Checkout cornerstone3D
+        uses: actions/checkout@v3
+        with:
+          repository: gradienthealth/cornerstone3D-beta
+          ref: production
+          path: ./cornerstone3D
+
+      - name: Build cornerstone3D
+        run: |
+          cd ./cornerstone3D
+          yarn install
+          yarn link cod-dicomweb-server
+          yarn build:all
 
       - name: Checkout GradientExtensionsAndModes
         uses: actions/checkout@v3
