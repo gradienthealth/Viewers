@@ -34,6 +34,22 @@ jobs:
           yarn install
           yarn build:all
 
+      # Built from source because no one at Gradient can publish the npm
+      # package any more; Viewers links this build in place of the npm copy.
+      - name: Checkout cod-dicomweb-server
+        uses: actions/checkout@v3
+        with:
+          repository: gradienthealth/cod-dicomweb-server
+          ref: master
+          path: ./cod-dicomweb-server
+
+      - name: Build cod-dicomweb-server
+        run: |
+          cd ./cod-dicomweb-server
+          yarn install --frozen-lockfile
+          yarn build
+          yarn link
+
       - name: Checkout GradientExtensionsAndModes
         uses: actions/checkout@v3
         with:
@@ -75,6 +91,7 @@ jobs:
           yarn link @cornerstonejs/labelmap-interpolation
           yarn link @cornerstonejs/polymorphic-segmentation
           yarn link @cornerstonejs/tools
+          yarn link cod-dicomweb-server
           yarn install
           yarn run cli link-extension ../GradientExtensionsAndModes/extensions/ohif-gradienthealth-extension
           yarn run build:gradient:production

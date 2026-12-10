@@ -34,10 +34,11 @@ cd platform/app && APP_CONFIG=config/default.js yarn dev
 
 - The npm build of `@gradienthealth/ohif-gradienthealth-extension` does not resolve `@cornerstonejs/tools` under the webpack dev server, and the longitudinal mode needs that extension's services. Link the extension's source from GradientExtensionsAndModes in its place, as the deploy does with `yarn run cli link-extension`.
 - The COD data sources need `internal.getWadoRsWebServer` from Gradient's cornerstone fork, [cornerstone3D-beta](https://github.com/gradienthealth/cornerstone3D-beta). With npm cornerstone, a local build cannot open a COD bucket; load files through the `/local` route instead.
+- The deployed viewer links `cod-dicomweb-server` built from its `master` branch, because no one at Gradient can publish the npm package. `package.json` still pins npm `1.3.18`, which cannot read Deflated frames; to reproduce the deployed behaviour locally, build that repository and link it in place of the npm copy.
 
 ## Branches and deploys
 
 - `production` is the default branch. Pull requests squash-merge into it, and their titles must start with a Linear issue ID or `NO-ISSUE`.
-- Merging into `production` runs `deploy_production_ghpages.yml`. It builds against `cornerstone3D-beta@production` and `GradientExtensionsAndModes@production`, runs `yarn build:gradient:production` with `config/gradient_production.js`, and publishes to [gradienthealth/atlas](https://github.com/gradienthealth/atlas), served at https://gradienthealth.github.io/atlas/.
+- Merging into `production` runs `deploy_production_ghpages.yml`. It builds against `cornerstone3D-beta@production`, `GradientExtensionsAndModes@production` and [cod-dicomweb-server](https://github.com/gradienthealth/cod-dicomweb-server)`@master`, runs `yarn build:gradient:production` with `config/gradient_production.js`, and publishes to [gradienthealth/atlas](https://github.com/gradienthealth/atlas), served at https://gradienthealth.github.io/atlas/.
 - Merging into `nightly` runs `deploy_ghpages.yml`, which builds the `nightly` branches of the same repositories with `config/gradient.js` and publishes to [gradienthealth/gradienthealth.github.io](https://github.com/gradienthealth/gradienthealth.github.io).
 - Pull requests into `production` run the Jest suite (`unit-tests.yml`) and CodeQL (`codeql.yml`).
