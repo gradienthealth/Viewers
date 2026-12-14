@@ -1323,6 +1323,24 @@ window.config = {
     },
     {
       namespace: '@ohif/extension-default.dataSourcesModule.dicomweb',
+      sourceName: 'quail-1347-pacs-deid/v1.0',
+      configuration: {
+        friendlyName: 'Cloud Optimized wado proxy server for Quail deidentified',
+        name: 'cod-quail-deid',
+        qidoRoot: 'https://storage.googleapis.com/quail-1347-pacs-deid/v1.0/dicomweb',
+        wadoRoot: 'https://storage.googleapis.com/quail-1347-pacs-deid/v1.0/dicomweb',
+        useCod: true,
+        imageRendering: 'wadors',
+        thumbnailRendering: 'wadors',
+        enableStudyLazyLoad: true,
+        staticWado: false,
+        bulkDataURI: {
+          enabled: false,
+        },
+      },
+    },
+    {
+      namespace: '@ohif/extension-default.dataSourcesModule.dicomweb',
       sourceName: 'raven-4728-pacs-deid/v1.0',
       configuration: {
         friendlyName: 'Cloud Optimized wado proxy server for Raven deidentified',
