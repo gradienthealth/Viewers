@@ -909,6 +909,24 @@ window.config = {
     },
     {
       namespace: '@ohif/extension-default.dataSourcesModule.dicomweb',
+      sourceName: 'bellbird-5523-pacs-deid/v1.0',
+      configuration: {
+        friendlyName: 'Cloud Optimized wado proxy server for Bellbird deidentified',
+        name: 'cod-bellbird-deid',
+        qidoRoot: 'https://storage.googleapis.com/bellbird-5523-pacs-deid/v1.0/dicomweb',
+        wadoRoot: 'https://storage.googleapis.com/bellbird-5523-pacs-deid/v1.0/dicomweb',
+        useCod: true,
+        imageRendering: 'wadors',
+        thumbnailRendering: 'wadors',
+        enableStudyLazyLoad: true,
+        staticWado: false,
+        bulkDataURI: {
+          enabled: false,
+        },
+      },
+    },
+    {
+      namespace: '@ohif/extension-default.dataSourcesModule.dicomweb',
       sourceName: 'coot-2045-pacs-deid/v1.0',
       configuration: {
         friendlyName: 'Cloud Optimized wado proxy server for Coot deidentified',
